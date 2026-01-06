@@ -1,27 +1,13 @@
 const { app, BrowserWindow } = require('electron');
-const os = require('os-utils');
 const path = require('node:path');
+const RemoteMain = require('@electron/remote/main');
+
+RemoteMain.initialize();
 
 // Handle creating/removing shortcuts on Windows when installing/uninstalling.
 if (require('electron-squirrel-startup')) {
   app.quit();
 }
-
-const sendMetrics = (win) => {
-  if (win.isDestroyed()) return;
-
-  os.cpuUsage((cpu) => {
-    const cpuPercent = (cpu * 100).toFixed(2);
-    const freeMemPercent = (os.freememPercentage() * 100).toFixed(2);
-    const totalMem = os.totalmem().toFixed(0);
-
-    console.log(`CPU%: ${cpuPercent}, free mem%: ${freeMemPercent}, total mem: ${totalMem}`);
-
-    win.webContents.send('cpu', cpuPercent);
-    win.webContents.send('mem', freeMemPercent);
-    win.webContents.send('total-mem', totalMem);
-  });
-};
 
 const createWindow = () => {
   // Create the browser window.
@@ -32,21 +18,14 @@ const createWindow = () => {
       preload: path.join(__dirname, 'preload.js'),
       nodeIntegration: true,
       contextIsolation: false,
+      enableRemoteModule: true,
     },
   });
 
+  RemoteMain.enable(mainWindow.webContents);
+
   // and load the index.html of the app.
   mainWindow.loadFile(path.join(__dirname, 'index.html'));
-
-  let metricsInterval;
-  mainWindow.webContents.on('did-finish-load', () => {
-    sendMetrics(mainWindow);
-    metricsInterval = setInterval(() => sendMetrics(mainWindow), 1000);
-  });
-
-  mainWindow.on('closed', () => {
-    if (metricsInterval) clearInterval(metricsInterval);
-  });
 };
 
 // This method will be called when Electron has finished

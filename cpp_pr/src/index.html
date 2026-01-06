@@ -2,45 +2,29 @@
 <html>
   <head>
     <meta charset="UTF-8" />
-    <title>CPU Monitor</title>
+    <title>Screen Recorder</title>
+    <link
+      rel="stylesheet"
+      href="https://cdn.jsdelivr.net/npm/bulma@0.9.4/css/bulma.min.css"
+    />
     <link rel="stylesheet" href="index.css" />
+    <script defer src="./render.js"></script>
   </head>
-  <body>
-    <main class="dashboard">
-      <h1>System Metrics</h1>
-      <section class="stats">
-        <div class="card">
-          <p class="label">CPU Usage</p>
-          <p class="value"><span id="cpu">--</span>%</p>
-        </div>
-        <div class="card">
-          <p class="label">Free Memory</p>
-          <p class="value"><span id="mem">--</span>%</p>
-        </div>
-        <div class="card">
-          <p class="label">Total Memory</p>
-          <p class="value"><span id="total-mem">--</span> MB</p>
-        </div>
-      </section>
-    </main>
-    <script>
-      const { ipcRenderer } = require('electron');
+  <body class="section">
+    <div class="container">
+      <h1 class="title">Electron Screen Recorder</h1>
+      <p class="subtitle">Select a source, preview it, record, and save.</p>
 
-      ipcRenderer.on('cpu', (_event, value) => {
-        document.getElementById('cpu').innerHTML = Number(value).toFixed(2);
-        console.log('CPU:', value);
-      });
+      <div class="buttons controls">
+        <button id="videoSelectBtn" class="button is-link">Вибрати джерело відео</button>
+        <button id="startBtn" class="button is-success" disabled>Start</button>
+        <button id="stopBtn" class="button is-danger" disabled>Stop</button>
+        <button id="openBtn" class="button is-light">Open video</button>
+      </div>
 
-      ipcRenderer.on('mem', (_event, value) => {
-        document.getElementById('mem').innerHTML = Number(value).toFixed(2);
-        console.log('Free mem:', value);
-      });
-
-      ipcRenderer.on('total-mem', (_event, value) => {
-        document.getElementById('total-mem').innerHTML = Number(value).toFixed(0);
-        console.log('Total mem:', value);
-      });
-    </script>
-    <script src="./app.js"></script>
+      <div class="video-wrapper box">
+        <video id="video" autoplay muted playsinline></video>
+      </div>
+    </div>
   </body>
 </html>

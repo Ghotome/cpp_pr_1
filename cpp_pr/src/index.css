@@ -5,59 +5,29 @@
 body {
   font-family: 'SF Pro Display', -apple-system, BlinkMacSystemFont, 'Segoe UI',
     Roboto, Helvetica, Arial, sans-serif;
-  margin: 0;
-  padding: 0;
-  background: radial-gradient(circle at 20% 20%, #1f2430, #0f1117 60%);
-  color: #f8fafc;
+  background: linear-gradient(135deg, #0f172a, #1e293b);
+  color: #0f172a;
   min-height: 100vh;
-  display: flex;
-  align-items: center;
-  justify-content: center;
 }
 
-.dashboard {
-  width: 900px;
-  max-width: 95vw;
-  padding: 32px;
-  border-radius: 16px;
-  background: rgba(255, 255, 255, 0.04);
-  box-shadow:
-    0 20px 50px rgba(0, 0, 0, 0.35),
-    inset 0 1px 0 rgba(255, 255, 255, 0.05);
-  backdrop-filter: blur(10px);
+.container {
+  max-width: 960px;
 }
 
-.dashboard h1 {
-  margin: 0 0 24px 0;
-  font-size: 28px;
-  letter-spacing: 0.5px;
+.controls {
+  gap: 10px;
+  flex-wrap: wrap;
 }
 
-.stats {
-  display: grid;
-  grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
-  gap: 16px;
+.video-wrapper {
+  margin-top: 16px;
+  padding: 0;
+  background: #0b1220;
 }
 
-.card {
-  padding: 20px;
-  border-radius: 12px;
-  background: linear-gradient(135deg, #1e2633, #19202c);
-  border: 1px solid rgba(255, 255, 255, 0.05);
-  box-shadow: 0 10px 25px rgba(0, 0, 0, 0.25);
-}
-
-.label {
-  margin: 0 0 8px 0;
-  color: #cbd5e1;
-  text-transform: uppercase;
-  letter-spacing: 1px;
-  font-size: 12px;
-}
-
-.value {
-  margin: 0;
-  font-size: 32px;
-  font-weight: 700;
-  color: #e0f2fe;
+video {
+  width: 100%;
+  max-height: 70vh;
+  background: #000;
+  border-radius: 6px;
 }
